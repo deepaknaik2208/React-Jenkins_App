@@ -1,0 +1,87 @@
+// pipeline{
+//     agent any
+//     stages {
+//         stage('Checkout') {
+//             steps{
+//                 echo "Checking out code.."
+//             }
+//         } 
+//         stage('Build'){
+//             steps{
+//                 echo "Building"
+//             }
+//         }
+
+//         stage('Test') {
+//             steps{
+//                 echo "Testing.."
+//             }
+//         }  
+
+//         stage('Deplyoing') {
+//             steps{
+//                 echo "Deplyoing..."
+//             }
+//         }
+
+//         stage('Montoring') {
+//             steps{
+//                 echo "Montoing.."
+//             }
+//         }
+
+//     }
+// }
+
+pipeline{
+    agent any
+
+    stages{
+        stage('Checkout SCM'){
+            steps{
+                Checkout scm
+                echo "Code checked out successfully"
+            }
+
+        }
+
+        stage('Install Tools'){
+            steps{
+                sh "sudo apt update"
+                sh "sudp apt install nodejs npm ngix -y"
+                echo "Node js and npm installed successfully"
+            } 
+
+        }
+
+        stage('Install dependencies'){
+            steps{
+                dir('React-Jinkins-App'){
+                sh "pwd"
+                sh "npm install"
+                echo "Dependencies installed successfully" 
+                }
+            }
+        }
+
+        stage('Build'){
+            steps{
+                dir('React-Jinkins-App'){
+                sh "npm run build"
+                echo "Build successfully" 
+                }
+            }
+        }
+
+        stage('Deploy'){
+            steps{
+                dir('React-Jinkins-App'){
+                sh "sudo cp -r dist/* var/www/html/"
+                sh "sudo systemctl restart ngix"
+                echo "Build successfully" 
+                }
+            }
+        }
+ 
+    }
+}
