@@ -76,7 +76,7 @@ pipeline{
             steps{
                 dir('React-Jenkins-App'){
                 sh "sudo cp -r dist/* /var/www/html/"
-                sh "sudo systemctl restart ngix"
+                sh "sudo systemctl restart nginx"
                 echo "Build successfully" 
                 }
             }
