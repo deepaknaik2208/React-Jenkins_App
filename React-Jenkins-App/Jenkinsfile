@@ -48,7 +48,7 @@ pipeline{
         stage('Install Tools'){
             steps{
                 sh "sudo apt update"
-                sh "sudp apt install nodejs npm ngix -y"
+                sh "sudp apt install nodejs npm nginx -y"
                 echo "Node js and npm installed successfully"
             } 
 
@@ -56,7 +56,7 @@ pipeline{
 
         stage('Install dependencies'){
             steps{
-                dir('React-Jinkins-App'){
+                dir('React-Jenkins-App'){
                 sh "pwd"
                 sh "npm install"
                 echo "Dependencies installed successfully" 
@@ -66,7 +66,7 @@ pipeline{
 
         stage('Build'){
             steps{
-                dir('React-Jinkins-App'){
+                dir('React-Jenkins-App'){
                 sh "npm run build"
                 echo "Build successfully" 
                 }
@@ -75,7 +75,7 @@ pipeline{
 
         stage('Deploy'){
             steps{
-                dir('React-Jinkins-App'){
+                dir('React-Jenkins-App'){
                 sh "sudo cp -r dist/* var/www/html/"
                 sh "sudo systemctl restart ngix"
                 echo "Build successfully" 
